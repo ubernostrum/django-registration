@@ -239,7 +239,9 @@ class RegistrationForm(SetPasswordMixin, BaseRegistrationForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        if defined_reserved_names := getattr(self, "reserved_names", None):
+        if (
+            defined_reserved_names := getattr(self, "reserved_names", None)
+        ) is not None:
             reserved_names = defined_reserved_names
         else:
             reserved_names = validators.DEFAULT_RESERVED_NAMES

@@ -187,6 +187,26 @@ class RegistrationFormTests(RegistrationTestCase):
                 str(validators.RESERVED_NAME) in form.errors[user_model.USERNAME_FIELD]
             )
 
+    def test_empty_reserved_names(self):
+        """
+        An explicitly empty reserved-names list overrides the defaults.
+
+        """
+
+        class EmptyReservedNamesForm(forms.RegistrationForm):
+            """
+            Registration form with an empty reserved-names list.
+
+            """
+
+            reserved_names = []
+
+        user_model = get_user_model()
+        data = self.valid_data.copy()
+        data[user_model.USERNAME_FIELD] = "admin"
+        form = EmptyReservedNamesForm(data=data)
+        assert form.is_valid()
+
     def test_reserved_name_non_string(self):
         """
         GitHub issue #82: reserved-name validator should not attempt to validate a
